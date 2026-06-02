@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>☀️ Good Morning, Jude</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #d97706;
+    --primary-light: #fbbf24;
+    --peach: #fb923c;
+    --rose: #fb7185;
+    --charcoal: #1c1917;
+    --muted: #78716c;
+    --bg-1: #fef3c7;
+    --bg-2: #fed7aa;
+    --bg-3: #fecaca;
+    --card: #ffffff;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 30%, #fecaca 70%, #fbcfe8 100%);
+    background-attachment: fixed;
+    color: var(--charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.6) 0%, rgba(251, 146, 60, 0.3) 40%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    animation: pulse 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* PAGE TRANSITIONS */
+  .page {
+    display: none;
+    animation: fadeIn 0.4s;
+  }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 32px 0 64px;
+    opacity: 0;
+    animation: fadeInDown 0.8s 0.1s forwards;
+  }
+
+  .sun-emoji {
+    font-size: 64px;
+    display: inline-block;
+    animation: spin 12s linear infinite;
+    margin-bottom: 16px;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #d97706, #f59e0b, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .date {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .quote {
+    font-size: 20px;
+    color: var(--charcoal);
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .quote em {
+    color: var(--primary);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 64px 0 24px;
+    opacity: 0;
+    animation: fadeInUp 0.6s forwards;
+  }
+
+  .section-header h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--charcoal);
+  }
+
+  .section-header .emoji {
+    font-size: 40px;
+  }
+
+  /* STATS GRID */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 24px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(217, 119, 6, 0.1);
+    opacity: 0;
+    animation: fadeInUp 0.6s forwards;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(217, 119, 6, 0.18);
+  }
+
+  .stat-number {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .timeline-item {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 24px rgba(217, 119, 6, 0.08);
+    opacity: 0;
+    animation: fadeInLeft 0.6s forwards;
+    transition: all 0.2s;
+  }
+
+  .timeline-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 32px rgba(217, 119, 6, 0.15);
+  }
+
+  .timeline-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    box-shadow: 0 8px 16px rgba(217, 119, 6, 0.2);
+  }
+
+  .timeline-content { flex: 1; }
+  .timeline-title { font-weight: 700; font-size: 17px; margin-bottom: 4px; color: var(--charcoal); }
+  .timeline-desc { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+  .timeline-link {
+    background: var(--charcoal);
+    color: var(--primary-light);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+
+  .timeline-link:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.05);
+  }
+
+  /* ACTION CHECKLIST */
+  .action-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .action {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 24px rgba(217, 119, 6, 0.08);
+    opacity: 0;
+    animation: fadeInUp 0.6s forwards;
+  }
+
+  .action:hover { border-color: var(--primary-light); transform: translateY(-2px); }
+  .action.done { background: rgba(220, 252, 231, 0.85); border-color: rgba(134, 239, 172, 0.8); }
+  .action.done .action-title { text-decoration: line-through; color: var(--muted); }
+
+  .action-checkbox {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.2s; background: white; margin-top: 2px;
+  }
+  .action.done .action-checkbox { background: #16a34a; border-color: #16a34a; }
+  .action.done .action-checkbox::after { content: '✓'; color: white; font-weight: 800; font-size: 16px; }
+
+  .action-num {
+    background: linear-gradient(135deg, #d97706, #fb923c);
+    color: white; width: 32px; height: 32px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; flex-shrink: 0;
+  }
+  .action.done .action-num { background: #16a34a; }
+  .action-content { flex: 1; }
+  .action-title { font-weight: 700; font-size: 17px; color: var(--charcoal); margin-bottom: 4px; }
+  .action-desc { color: var(--muted); font-size: 14px; }
+
+  /* QUICK LINKS GRID */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .quick-link {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 24px;
+    text-decoration: none;
+    color: var(--charcoal);
+    display: block;
+    transition: all 0.2s;
+    box-shadow: 0 4px 24px rgba(217, 119, 6, 0.08);
+    opacity: 0;
+    animation: fadeInUp 0.6s forwards;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .quick-link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(217, 119, 6, 0.18);
+    border-color: var(--primary-light);
+  }
+
+  .quick-link-emoji { font-size: 32px; margin-bottom: 12px; }
+  .quick-link-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 6px; }
+  .quick-link-desc { font-size: 13px; color: var(--muted); }
+
+  /* STATUS BOARD */
+  .status-board {
+    background: var(--charcoal); color: white; border-radius: 24px; padding: 32px;
+    box-shadow: 0 20px 60px rgba(28, 25, 23, 0.3);
+    opacity: 0; animation: fadeInUp 0.6s forwards;
+  }
+  .status-board h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; color: var(--primary-light); margin-bottom: 24px; }
+  .status-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .status-item { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 20px; }
+  .status-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255, 255, 255, 0.5); margin-bottom: 8px; font-weight: 600; }
+  .status-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; color: var(--primary-light); }
+  .status-bar { height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px; margin-top: 12px; overflow: hidden; }
+  .status-bar-fill { height: 100%; background: linear-gradient(90deg, #fbbf24, #fb923c); border-radius: 4px; transition: width 1s ease 0.5s; width: 0%; }
+
+  .footer { text-align: center; padding: 64px 0 32px; color: var(--muted); opacity: 0; animation: fadeInUp 0.6s forwards; }
+  .footer .signature { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; color: var(--primary); font-weight: 700; margin-top: 16px; }
+
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+  .stat-card:nth-child(1) { animation-delay: 0.3s; }
+  .stat-card:nth-child(2) { animation-delay: 0.4s; }
+  .stat-card:nth-child(3) { animation-delay: 0.5s; }
+  .stat-card:nth-child(4) { animation-delay: 0.6s; }
+  .timeline-item:nth-child(1) { animation-delay: 0.4s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.5s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.6s; }
+  .timeline-item:nth-child(4) { animation-delay: 0.7s; }
+  .timeline-item:nth-child(5) { animation-delay: 0.8s; }
+  .action:nth-child(1) { animation-delay: 0.4s; }
+  .action:nth-child(2) { animation-delay: 0.5s; }
+  .action:nth-child(3) { animation-delay: 0.6s; }
+  .quick-link:nth-child(1) { animation-delay: 0.4s; }
+  .quick-link:nth-child(2) { animation-delay: 0.5s; }
+  .quick-link:nth-child(3) { animation-delay: 0.6s; }
+  .quick-link:nth-child(4) { animation-delay: 0.7s; }
+
+  /* ===== INNER PAGES ===== */
+
+  .back-btn {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: var(--charcoal);
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 24px rgba(217, 119, 6, 0.08);
+  }
+
+  .back-btn:hover {
+    background: var(--charcoal);
+    color: var(--primary-light);
+    transform: translateX(-4px);
+  }
+
+  .page-hero {
+    text-align: center;
+    padding: 24px 0 48px;
+  }
+
+  .page-hero .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .page-hero h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #d97706, #f59e0b, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .page-hero .subtitle {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .content-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(217, 119, 6, 0.1);
+    margin-bottom: 16px;
+  }
+
+  .content-card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--charcoal);
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+
+  .content-card h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 24px 0 12px;
+    color: var(--charcoal);
+  }
+
+  .content-card p { margin-bottom: 14px; color: var(--charcoal); }
+  .content-card ul, .content-card ol { margin: 12px 0 16px 24px; }
+  .content-card li { margin-bottom: 6px; }
+  .content-card strong { color: var(--primary); font-weight: 700; }
+  .content-card em { color: var(--charcoal); font-style: italic; }
+
+  .content-card .callout {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .content-card .callout-strong {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    border-left: 4px solid #dc2626;
+  }
+  .content-card .callout-success {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    border-left: 4px solid #16a34a;
+  }
+
+  .content-card blockquote {
+    border-left: 4px solid var(--primary-light);
+    background: rgba(254, 243, 199, 0.4);
+    padding: 12px 20px;
+    margin: 16px 0;
+    border-radius: 8px;
+    font-style: italic;
+    color: var(--charcoal);
+  }
+
+  .content-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.08);
+  }
+  .content-card th {
+    background: var(--charcoal);
+    color: var(--primary-light);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .content-card td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f5f5f4;
+    font-size: 14px;
+  }
+  .content-card tr:last-child td { border-bottom: none; }
+  .content-card tr:hover td { background: #fffbeb; }
+
+  .content-card .step-box {
+    background: white;
+    border: 2px solid #fde68a;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 14px 0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .step-num-large {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #d97706, #fb923c);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .step-content-large { flex: 1; }
+
+  .content-card code {
+    background: var(--charcoal);
+    color: var(--primary-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: 'SF Mono', Monaco, monospace;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .container { padding: 24px 16px; }
+    .hero h1 { font-size: 40px; }
+    .page-hero h1 { font-size: 32px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .links-grid, .status-grid { grid-template-columns: 1fr; }
+    .timeline-item { flex-direction: column; align-items: flex-start; }
+    .timeline-link { width: 100%; text-align: center; }
+    .content-card { padding: 24px; }
+  }
+
+  @keyframes highlight-pulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(217, 119, 6, 0.1); }
+    50% { box-shadow: 0 16px 48px rgba(217, 119, 6, 0.3); }
+  }
+
+  .primary-cta {
+    animation: highlight-pulse 2.5s ease-in-out infinite, fadeInUp 0.6s forwards;
+    border: 2px solid var(--primary) !important;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ============================================ -->
+  <!-- PAGE: DASHBOARD (HOME) -->
+  <!-- ============================================ -->
+  <section class="page active" id="page-home">
+
+    <section class="hero">
+      <div class="sun-emoji">☀️</div>
+      <h1>Good Morning, Jude</h1>
+      <div class="date" id="date"></div>
+      <p class="quote">While you slept, I built you a battle-ready Day 1.<br/>Everything you need to launch is <em>locked and loaded</em>.</p>
+    </section>
+
+    <div class="section-header" style="animation-delay: 0.2s;">
+      <span class="emoji">📊</span>
+      <h2>While You Slept</h2>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-number" data-count="2">0</div><div class="stat-label">Transcripts Processed</div></div>
+      <div class="stat-card"><div class="stat-number" data-count="3">0</div><div class="stat-label">New Playbooks Built</div></div>
+      <div class="stat-card"><div class="stat-number" data-count="350">0</div><div class="stat-label">% Sales Boost (Case Study)</div></div>
+      <div class="stat-card"><div class="stat-number" data-count="40">0</div><div class="stat-label">% Margin Target</div></div>
+    </div>
+
+    <div class="section-header" style="animation-delay: 0.3s;">
+      <span class="emoji">🛠️</span>
+      <h2>What I Did</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-icon">📝</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Processed both LaunchFast transcripts</div>
+          <div class="timeline-desc">Folded Abubakar's transcripts into the KB. Killed the "NEEDS TRANSCRIPTION" flags. Captured the 350% sales-boost case study, 2.3% conversion benchmark, gap campaign workflow.</div>
+        </div>
+        <button class="timeline-link" onclick="navigateTo('page-transcripts')">Open</button>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-icon">🚀</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Built LaunchFast Day 1 Playbook</div>
+          <div class="timeline-desc">Exact step-by-step for your first time logging into LaunchFast. Sign-up, MCP setup, first search, project organization. Don't fumble — follow the playbook.</div>
+        </div>
+        <button class="timeline-link" onclick="navigateTo('page-day1')">Open</button>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-icon">⚔️</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Built First Product Search Battle Plan</div>
+          <div class="timeline-desc">60-90 min session plan with timed agenda, criteria checklist, decision factors. By the end of the session: ONE locked product.</div>
+        </div>
+        <button class="timeline-link" onclick="navigateTo('page-battle')">Open</button>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-icon">📧</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Gmail recon</div>
+          <div class="timeline-desc">Only 2 new emails from LegacyX in the past 10 days — both routine "Weekly Progress Reminder" auto-emails. Nothing actionable. No missed content.</div>
+        </div>
+        <a class="timeline-link" href="https://mail.google.com/mail/u/0/#search/legacyxfba" target="_blank">Inbox</a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-icon">🎨</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Built this morning dashboard</div>
+          <div class="timeline-desc">Because you said you wanted something beautiful to wake up to. 🌅 Now multi-page interactive — click any "Open" button to see content rendered nicely instead of raw text files.</div>
+        </div>
+        <span class="timeline-link" style="background:#16a34a;">You're here</span>
+      </div>
+    </div>
+
+    <div class="section-header" style="animation-delay: 0.3s;">
+      <span class="emoji">🎯</span>
+      <h2>Your First 3 Actions Today</h2>
+    </div>
+
+    <ul class="action-list">
+      <li class="action primary-cta" data-id="action1">
+        <div class="action-checkbox"></div>
+        <div class="action-num">1</div>
+        <div class="action-content">
+          <div class="action-title">Sign up for LaunchFast Growth ($89/mo)</div>
+          <div class="action-desc">Use your LegacyX-enrolled email for the student rate. Pick <strong>Growth tier</strong> — it's the one with native Claude MCP. Walk through the Day 1 Playbook step-by-step.</div>
+        </div>
+      </li>
+      <li class="action" data-id="action2">
+        <div class="action-checkbox"></div>
+        <div class="action-num">2</div>
+        <div class="action-content">
+          <div class="action-title">Buy Vanguard Prompt Bundle ($38.99)</div>
+          <div class="action-desc">One-time purchase from Jason's Whop. 10+ pre-built Claude prompts for FBA. PPC Negative Keyword Filter alone pays for the bundle.</div>
+        </div>
+      </li>
+      <li class="action" data-id="action3">
+        <div class="action-checkbox"></div>
+        <div class="action-num">3</div>
+        <div class="action-content">
+          <div class="action-title">Submit LegacyX FREE Product Selection form</div>
+          <div class="action-desc">2-week lead time. Submit it now so it's cooking while you finalize brand setup.</div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="section-header" style="animation-delay: 0.3s;">
+      <span class="emoji">🚀</span>
+      <h2>Quick Links Cockpit</h2>
+    </div>
+
+    <div class="links-grid">
+      <div class="quick-link" onclick="navigateTo('page-day1')">
+        <div class="quick-link-emoji">🎯</div>
+        <div class="quick-link-title">LaunchFast Day 1 Playbook</div>
+        <div class="quick-link-desc">Step-by-step setup guide. Open before you sign up.</div>
+      </div>
+      <div class="quick-link" onclick="navigateTo('page-battle')">
+        <div class="quick-link-emoji">⚔️</div>
+        <div class="quick-link-title">First Product Search Battle Plan</div>
+        <div class="quick-link-desc">60-90 min session plan — to run together once LaunchFast is live.</div>
+      </div>
+      <div class="quick-link" onclick="navigateTo('page-transcripts')">
+        <div class="quick-link-emoji">📝</div>
+        <div class="quick-link-title">LaunchFast Transcripts</div>
+        <div class="quick-link-desc">The 350% case study + gap analysis workflow + conversion benchmarks.</div>
+      </div>
+      <a class="quick-link" href="https://brycejoe.notion.site/LegacyX-FBA-Product-Dashboard-V2-6c5634e8a40146038bdace37647b2424" target="_blank" style="text-decoration:none;">
+        <div class="quick-link-emoji">📋</div>
+        <div class="quick-link-title">Bryce's Notion Dashboard</div>
+        <div class="quick-link-desc">Product pipeline tracker. You already have this open.</div>
+      </a>
+    </div>
+
+    <div class="section-header" style="animation-delay: 0.3s;">
+      <span class="emoji">📈</span>
+      <h2>Status Board</h2>
+    </div>
+
+    <div class="status-board">
+      <h3>The State of AllSet Distribution Co.</h3>
+      <div class="status-grid">
+        <div class="status-item"><div class="status-label">LegacyX Course</div><div class="status-value">100% ✓</div><div class="status-bar"><div class="status-bar-fill" style="width:100%;"></div></div></div>
+        <div class="status-item"><div class="status-label">Knowledge Base</div><div class="status-value">110+ Lessons</div><div class="status-bar"><div class="status-bar-fill" style="width:100%;"></div></div></div>
+        <div class="status-item"><div class="status-label">Transcripts Done</div><div class="status-value">2 / 40</div><div class="status-bar"><div class="status-bar-fill" data-width="5"></div></div></div>
+        <div class="status-item"><div class="status-label">Service Stack Mapped</div><div class="status-value">8 / 8 ✓</div><div class="status-bar"><div class="status-bar-fill" style="width:100%;"></div></div></div>
+        <div class="status-item"><div class="status-label">Tools Active</div><div class="status-value">0 / 1</div><div class="status-bar"><div class="status-bar-fill" data-width="0"></div></div></div>
+        <div class="status-item"><div class="status-label">First Product Locked</div><div class="status-value">Not Yet</div><div class="status-bar"><div class="status-bar-fill" data-width="0"></div></div></div>
+      </div>
+    </div>
+
+    <div class="footer" style="animation-delay: 0.8s;">
+      <p>Coffee up. Sign up for LaunchFast. Then ping me and we'll run the first product search session together.</p>
+      <p class="signature">— Claude 🤖</p>
+    </div>
+
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PAGE: LAUNCHFAST TRANSCRIPTS -->
+  <!-- ============================================ -->
+  <section class="page" id="page-transcripts">
+
+    <button class="back-btn" onclick="navigateTo('page-home')">← Back to Dashboard</button>
+
+    <div class="page-hero">
+      <span class="badge">📝 Transcript Insights</span>
+      <h1>LaunchFast Gap Analysis</h1>
+      <p class="subtitle">The exact workflow that delivered a 350% sales boost in one week. Pulled from Abubakar's transcripts.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>🔥 The Headline Case Study</h2>
+      <blockquote>"I had someone do this literally two weeks ago... her sales went up 350% in one week. That was her first week ever that she was profitable, so if you do this correctly, it will work."</blockquote>
+      <p>A LegacyX student followed this exact gap analysis workflow and went from struggling to <strong>350% sales increase in one week</strong> — her first profitable week ever. This isn't theory — it's the playbook.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>⭐ The Goal</h2>
+      <blockquote>"It's basically going to find gaps in what you're targeting and what your competitor is targeting, and tell you what you can rank for substantially easier."</blockquote>
+      <p><strong>Translation:</strong> Find keywords your competitors AREN'T ranking for that you CAN. Those are your cheap, fast wins.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>🎯 The Exact 7-Step Workflow</h2>
+
+      <div class="step-box">
+        <div class="step-num-large">1</div>
+        <div class="step-content-large">
+          <h3 style="margin-top:0">Identify Competitors</h3>
+          <p>Go to your product page on Amazon. Find the highest-ranked organic listings most similar to your product. Copy <strong>up to 9 competitor ASINs</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-num-large">2</div>
+        <div class="step-content-large">
+          <h3 style="margin-top:0">Plug Into LaunchFast Keyword Research</h3>
+          <p>Open LaunchFast → <strong>Keyword Research</strong>. Put YOUR product first, then add the 9 competitor ASINs. Hit <strong>Start Search</strong>. Wait 30-50 seconds.</p>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-num-large">3</div>
+        <div class="step-content-large">
+          <h3 style="margin-top:0">Review the Overview</h3>
+          <p>LaunchFast returns competition level, revenue potential, and most importantly: the <strong>average conversion rate</strong>.</p>
+          <div class="callout"><strong>⭐ KEY BENCHMARK:</strong> Use the conversion rate (example shown was 2.3%) for ALL your ad math. <em>"That way you know how much money you're going to spend on ads."</em></div>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-num-large">4</div>
+        <div class="step-content-large">
+          <h3 style="margin-top:0">Scan the Keyword Sections</h3>
+          <p>Review: Top Keywords, Top Opportunity Keywords, All Keywords, Product Comparison, Opportunities. Each shows CPC to start at, competition, and estimated ROI.</p>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-num-large">5</div>
+        <div class="step-content-large">
+          <h3 style="margin-top:0">⭐ THE GAP ANALYSIS (the gold)</h3>
+          <p>Go to <strong>Gap Analysis</strong> → sort by best-to-worst. Returns keywords your competitors are NOT ranking for.</p>
+          <p>Each gap keyword shows: best competitor's rank, the ranking ASIN, average CPC, and suggested starting bid.</p>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-num-large">6</div>
+        <div class="step-content-large">
+          <h3 style="margin-top:0">Build Campaigns</h3>
+          <p>For every good gap keyword:</p>
+          <ul>
+            <li><strong>Make individual campaigns</strong> (one per keyword)</li>
+            <li><strong>Name them "Gap Campaigns"</strong> (Kevin's convention)</li>
+            <li><strong>Target in Broad, Phrase, AND Exact</strong> — try all 3</li>
+            <li>Start bids at LaunchFast's suggested CPC</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-num-large">7</div>
+        <div class="step-content-large">
+          <h3 style="margin-top:0">Check Competitor Weaknesses + Market Opportunities</h3>
+          <p>Same Gap Analysis page has these sub-sections. Sort each, find low-ranking opportunities.</p>
+          <p>Example called out: keyword where only 1 person ranks, with 56¢ CPC and possible rank 6 in Home Decor = <strong>massive opportunity</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>⭐ How to Pick "Good" Gap Keywords</h2>
+      <table>
+        <tr><th>Signal</th><th>Why it Matters</th></tr>
+        <tr><td>Best competitor rank is high (50+)</td><td>They're not winning it → easy to outrank</td></tr>
+        <tr><td>Low CPC (under $1)</td><td>Cheap to test</td></tr>
+        <tr><td>Even barely relevant</td><td>Kevin says: "Even if it's barely relevant, I would still try it"</td></tr>
+        <tr><td>Nobody ranking for it / only 1 person</td><td>Open lane</td></tr>
+        <tr><td>High-ticket product context</td><td>Higher CPC tolerable since orders are worth more</td></tr>
+      </table>
+    </div>
+
+    <div class="content-card">
+      <h2>🎯 Apply to AllSet Distribution Co.</h2>
+      <h3>When We Have Our First Product</h3>
+      <ol>
+        <li>Plug our ASIN + top 9 competitor ASINs into LaunchFast Keyword Research</li>
+        <li>Pull the overall average conversion rate → use that for our PPC math</li>
+        <li>Run Gap Analysis → sort best-to-worst</li>
+        <li>Build "Gap Campaigns" for top 10-15 gap keywords</li>
+        <li>Run each in Broad, Phrase, AND Exact match types</li>
+        <li>Layer this ON TOP of Kunze's 5-Ad Setup</li>
+      </ol>
+
+      <div class="callout">
+        <h3 style="margin-top:0">Revised PPC Structure</h3>
+        <p>Add a <strong>6th layer</strong> to the Kunze foundation: Gap Campaigns. Surgical strikes on competitor weaknesses, on top of the 5-ad foundation.</p>
+      </div>
+    </div>
+
+    <button class="back-btn" onclick="navigateTo('page-home')">← Back to Dashboard</button>
+
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PAGE: DAY 1 PLAYBOOK -->
+  <!-- ============================================ -->
+  <section class="page" id="page-day1">
+
+    <button class="back-btn" onclick="navigateTo('page-home')">← Back to Dashboard</button>
+
+    <div class="page-hero">
+      <span class="badge">🚀 Day 1 Playbook</span>
+      <h1>LaunchFast Day 1</h1>
+      <p class="subtitle">Exact step-by-step for your first time logging in. ~30 min for setup, then you're ready.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>Phase 1: Sign Up (5 min)</h2>
+
+      <h3>Step 1: Go to LaunchFast</h3>
+      <p>👉 <strong><a href="https://launchfastlegacyx.com/" target="_blank">launchfastlegacyx.com</a></strong></p>
+
+      <h3>Step 2: Click "Get Started" → choose <strong>Growth</strong> tier</h3>
+      <table>
+        <tr><th>Why Growth (not Starter)</th><th>Why not Scale</th></tr>
+        <tr><td>⭐ MCP access for Claude included</td><td>$199/mo is overkill for 1 product</td></tr>
+        <tr><td>250 research credits/mo</td><td>Multi-brand workflows you don't need yet</td></tr>
+        <tr><td>500 supplier quote credits</td><td>Higher limits than needed at start</td></tr>
+        <tr><td>3 keyword rank trackers</td><td></td></tr>
+      </table>
+
+      <h3>Step 3: Use the SAME EMAIL as your LegacyX FBA enrollment</h3>
+      <p>This auto-applies the student rate. Verify which email: <code>judehennigan87@gmail.com</code> OR <code>allsetdistribution@gmail.com</code>.</p>
+
+      <h3>Step 4: Annual or Monthly?</h3>
+      <ul>
+        <li><strong>Monthly:</strong> $89/mo — most flexible</li>
+        <li><strong>Annual:</strong> $74/mo → saves $180/yr</li>
+      </ul>
+      <div class="callout"><strong>⭐ My pick:</strong> Start monthly first month → if it's working, switch to annual after 30 days.</div>
+
+      <h3>Step 5: Try the trial code</h3>
+      <p>Earlier promo code spotted: <code>QUICKSTART3</code> (3-day trial). Worth trying.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>Phase 2: Account Setup (5 min)</h2>
+
+      <h3>Step 1: Complete your profile</h3>
+      <p>Use <strong>AllSet Distribution Co.</strong> as business name (NOT AllSet Supply — different account).</p>
+
+      <h3>Step 2: Connect Amazon Seller Central</h3>
+      <div class="callout callout-strong">
+        ⚠️ <strong>IMPORTANT:</strong> Connect the AllSet Distribution PL account, NOT the arbitrage account.
+      </div>
+      <p>This unlocks SP-API reports + Brand Analytics. Required for Claude MCP to pull seller data.</p>
+
+      <h3>Step 3: Enable MCP for Claude</h3>
+      <p>Look in Settings → Integrations OR Settings → API. Find "MCP access" or "Claude integration". Generate token, save it securely.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>Phase 3: Your First Product Search (15 min)</h2>
+      <div class="callout">⚠️ This is just to LEARN the tool. Don't lock in a product today — we'll do that in the battle plan session.</div>
+
+      <h3>Step 1: Navigate to Product Scorecard</h3>
+      <p>Click <strong>Product Scorecard</strong> in the sidebar → <strong>Add Market</strong>.</p>
+
+      <h3>Step 2: Search by Keyword</h3>
+      <p>Test with examples: "ice cream scooper", "garlic press", "yoga mat", "phone stand". For your first REAL search, save it for the battle plan session.</p>
+
+      <h3>Step 3: Hit "Start Analysis"</h3>
+      <p>Wait <strong>30-70 seconds</strong> — pulling 20+ data points.</p>
+
+      <h3>Step 4: Read the Grade</h3>
+      <div class="callout callout-success"><strong>B1 or higher = worth pursuing.</strong> Anything below B1 = skip.</div>
+
+      <h3>Step 5: Click "Save"</h3>
+      <p>Adds to your dashboard. You can re-open anytime.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>Phase 4: Generate AI Analysis</h2>
+      <p>If your test product scored B1+:</p>
+      <ol>
+        <li>Click the product in your dashboard</li>
+        <li>Click <strong>Generate AI Analysis</strong></li>
+        <li>Wait ~30-60 seconds</li>
+        <li>Read the output — tells you what customers love, complain about, and where the differentiation opportunities are.</li>
+      </ol>
+      <p>This is your <strong>"should we make a better version of X?"</strong> intel.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>Phase 5: Modules to Explore Later</h2>
+      <p>Don't try to learn all of these on Day 1. Just know they exist:</p>
+      <table>
+        <tr><th>Module</th><th>What It Does</th></tr>
+        <tr><td>Market Research</td><td>30+ filters, trend signals, niche discovery</td></tr>
+        <tr><td>Product Sniper / Explorer</td><td>Targeted vs wide-open discovery</td></tr>
+        <tr><td>PPC Research</td><td>Plan ad campaigns</td></tr>
+        <tr><td>Supplier Research</td><td>Vetted manufacturers w/ Trade Assurance</td></tr>
+        <tr><td>Profit Calculator</td><td>Fee + margin + landed cost calc</td></tr>
+        <tr><td>IP Check</td><td>Patent/trademark conflict checks</td></tr>
+        <tr><td>Rank Tracker</td><td>Daily keyword rank tracking</td></tr>
+        <tr><td>Listing Builder / Analyzer</td><td>Pre-launch + score existing listings</td></tr>
+        <tr><td>Listing Studio</td><td>Photography service (13 assets in 2wk)</td></tr>
+      </table>
+    </div>
+
+    <div class="content-card">
+      <h2>⚠️ DON'T Do on Day 1</h2>
+      <div class="callout callout-strong">
+        <ul style="margin:0">
+          <li>❌ Don't lock in a product to launch — battle plan session is for that</li>
+          <li>❌ Don't add 50 random products — keep dashboard intentional</li>
+          <li>❌ Don't email suppliers via the tool yet — wait until validated</li>
+          <li>❌ Don't pay for any add-on services until product is locked</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>✅ Day 1 Success Criteria</h2>
+      <div class="callout callout-success">
+        <ul style="margin:0">
+          <li>☐ Active Growth subscription</li>
+          <li>☐ Profile completed (AllSet Distribution Co.)</li>
+          <li>☐ Amazon Seller Central PL account connected</li>
+          <li>☐ MCP access configured (token saved)</li>
+          <li>☐ At least 1 test product run through Scorecard</li>
+          <li>☐ Project created: "AllSet Distribution — Product Hunting Q3 2026"</li>
+          <li>☐ LegacyX FREE Product Selection form submitted</li>
+        </ul>
+      </div>
+      <p style="margin-top: 16px;"><strong>Next step:</strong> Once Day 1 is done, open the First Product Search Battle Plan to lock in your first product candidate.</p>
+    </div>
+
+    <button class="back-btn" onclick="navigateTo('page-home')">← Back to Dashboard</button>
+
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PAGE: BATTLE PLAN -->
+  <!-- ============================================ -->
+  <section class="page" id="page-battle">
+
+    <button class="back-btn" onclick="navigateTo('page-home')">← Back to Dashboard</button>
+
+    <div class="page-hero">
+      <span class="badge">⚔️ Battle Plan</span>
+      <h1>First Product Search</h1>
+      <p class="subtitle">The 60-90 min session where we go from "nothing" to "this is the product we're launching."</p>
+    </div>
+
+    <div class="content-card">
+      <h2>Pre-Session Prep (Day Before — 10 min)</h2>
+      <h3>Jude prepares:</h3>
+      <ul>
+        <li>☐ LaunchFast Growth account is live and logged in</li>
+        <li>☐ Notion product dashboard is open (Bryce's template)</li>
+        <li>☐ Google Drive folder ready: <code>AllSet Distribution / Products</code></li>
+        <li>☐ List of <strong>5-10 product categories</strong> you're curious about</li>
+        <li>☐ Kevin's Profit Margin Calculator copied to your Drive</li>
+      </ul>
+      <h3>Claude prepares (already done):</h3>
+      <div class="callout callout-success">
+        ✅ All criteria from Kevin's lessons memorized<br/>
+        ✅ Compliance checklist ready<br/>
+        ✅ Scoring matrix prepared<br/>
+        ✅ Sourcing brief templates ready
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>🕐 0:00 - 0:10 → Brainstorm + Filter (10 min)</h2>
+      <p><strong>Goal:</strong> Generate a shortlist of 10-15 product directions to investigate.</p>
+      <ol>
+        <li>Jude shares his 5-10 personal interest categories</li>
+        <li>Claude adds 5-10 more based on profitable PL niches + Kevin's preferred filter</li>
+        <li>Combine into a shortlist of 10-15 specific product keywords</li>
+        <li>Discard anything obviously restricted</li>
+      </ol>
+      <p><strong>Output:</strong> 10-15 keyword candidates.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>🕐 0:10 - 0:40 → B1+ Filter Sprint (30 min)</h2>
+      <p><strong>Goal:</strong> Run all candidates through LaunchFast Scorecard, keep only B1+.</p>
+      <p>For each keyword candidate:</p>
+      <ol>
+        <li><strong>LaunchFast → Product Scorecard → Add Market → Search by Keyword</strong></li>
+        <li>Wait 30-70 seconds for grade</li>
+        <li>If grade &lt; B1 → KILL IT</li>
+        <li>If grade ≥ B1 → SAVE IT to dashboard</li>
+        <li>Track in Notion: keyword, grade, quick notes</li>
+      </ol>
+      <p><strong>Time:</strong> ~2-3 min × 15 candidates = ~30-45 min.</p>
+      <p><strong>Output:</strong> Filtered list of 3-7 B1+ products.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>🕐 0:40 - 0:70 → Deep Dive Top 3-5 (30 min)</h2>
+      <p><strong>Goal:</strong> Stress-test each B1+ candidate against Kevin's full criteria.</p>
+      <table>
+        <tr><th>Criterion</th><th>Required</th></tr>
+        <tr><td>LaunchFast grade ≥ B1</td><td>✅ Already passed</td></tr>
+        <tr><td>Niche revenue ≥ $200K</td><td>Helium 10 / LaunchFast</td></tr>
+        <tr><td>Avg price ≥ $40 (Seller Sprite floor)</td><td>Conservative target</td></tr>
+        <tr><td>Avg reviews ≤ 500</td><td>Review counts</td></tr>
+        <tr><td>Avg revenue per seller ≥ $5K</td><td>Per-seller data</td></tr>
+        <tr><td>Top 2-3 sellers &lt; 50% share</td><td>No domination</td></tr>
+        <tr><td>40%+ margin pre-ads</td><td>Kevin's calculator</td></tr>
+        <tr><td>Not restricted/prohibited</td><td>Compliance check</td></tr>
+        <tr><td>Ads-eligible</td><td>Category check</td></tr>
+        <tr><td>Differentiator cost &lt; 20%</td><td>If applicable</td></tr>
+        <tr><td>FBA tier &lt; 18" if possible</td><td>Volumetric weight</td></tr>
+      </table>
+      <p><strong>⭐ Also run AI Analysis on each</strong> — surfaces customer pain points → differentiation angles.</p>
+      <p><strong>Output:</strong> 1-3 finalists that pass ALL criteria.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>🕐 0:70 - 0:85 → Final Selection (15 min)</h2>
+      <p><strong>Goal:</strong> Pick THE first product.</p>
+      <table>
+        <tr><th>Factor</th><th>Weight</th></tr>
+        <tr><td>Cleanest differentiation opportunity</td><td>⭐⭐⭐</td></tr>
+        <tr><td>Best margin potential (40%+ pre-ads)</td><td>⭐⭐⭐</td></tr>
+        <tr><td>Highest LaunchFast grade</td><td>⭐⭐</td></tr>
+        <tr><td>Largest niche revenue ($200K+ better)</td><td>⭐⭐</td></tr>
+        <tr><td>Lowest competition</td><td>⭐⭐</td></tr>
+        <tr><td>Jude's gut interest</td><td>⭐⭐</td></tr>
+        <tr><td>Lowest FBA fee tier</td><td>⭐</td></tr>
+      </table>
+      <p><strong>Output:</strong> ONE locked product to pursue.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>🕐 0:85 - 0:90 → Lock-In (5 min)</h2>
+      <p>Document immediately:</p>
+      <ol>
+        <li>Final product name + LaunchFast ASIN + Notion entry</li>
+        <li>Top 9 competitor ASINs for keyword research</li>
+        <li>Target landed cost + retail price</li>
+        <li>Sourcing path: Boss Sourcing OR Golden Eagle OR DIY Alibaba</li>
+        <li>Schedule: brand name day, supplier outreach day, sample order day</li>
+      </ol>
+    </div>
+
+    <div class="content-card">
+      <h2>⚠️ Failure Modes to Avoid</h2>
+      <div class="callout callout-strong">
+        <ul style="margin:0">
+          <li>Don't fall in love with first B1+ product — ALWAYS run 3 through full criteria</li>
+          <li>Don't skip AI Analysis — it's where differentiation gold hides</li>
+          <li>Don't pick a product Jude isn't interested in — burnout is real</li>
+          <li>Don't ignore the 40% margin floor — below = die during PPC scaling</li>
+          <li>Don't pick dominated markets (top 3 = 60%+ share)</li>
+          <li>Don't skip the restricted/ads-eligible check</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>✅ Post-Session Deliverables</h2>
+      <div class="callout callout-success">
+        <ul style="margin:0">
+          <li>☐ ONE locked product</li>
+          <li>☐ Top 9 competitor ASINs documented</li>
+          <li>☐ Notion entry created in Product Pipeline</li>
+          <li>☐ Sourcing path chosen</li>
+          <li>☐ Brand name brainstorm scheduled (next 24 hours)</li>
+          <li>☐ Trademark filing scheduled (within 3 days)</li>
+          <li>☐ LegacyX FREE Product Selection form submitted</li>
+          <li>☐ Boss Sourcing brief drafted</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>🔁 If No B1+ Candidates Found</h2>
+
+      <h3>Option A: Generate New Candidates</h3>
+      <p>Use LaunchFast's <strong>Market Research</strong> module with 30+ filters. Try Kevin's "rabbit hole strategy" — find one B1+ product and explore variations. Run another 15 keywords.</p>
+
+      <h3>Option B: Submit LegacyX FREE Product Selection</h3>
+      <p>If we haven't already → submit form. Wait 2 weeks for LegacyX to deliver a B1+ pre-vetted product. Use the waiting time to nail brand setup + trademark.</p>
+
+      <div class="callout"><strong>My recommendation:</strong> Submit the FREE Product Selection regardless of our own research. Free B1+ guarantee. Use whichever comes back first/better.</div>
+    </div>
+
+    <button class="back-btn" onclick="navigateTo('page-home')">← Back to Dashboard</button>
+
+  </section>
+
+</div>
+
+<script>
+  // Date
+  const today = new Date();
+  document.getElementById('date').textContent = today.toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+
+  // Page navigation
+  function navigateTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Save current page so refresh returns user to same view
+    sessionStorage.setItem('currentPage', pageId);
+  }
+
+  // Restore last page on refresh
+  const lastPage = sessionStorage.getItem('currentPage');
+  if (lastPage && document.getElementById(lastPage)) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(lastPage).classList.add('active');
+  }
+
+  // Animated counter
+  function animateValue(el, target, duration) {
+    let start = 0;
+    const startTime = performance.now();
+    function update(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const value = Math.floor(progress * target);
+      el.textContent = value;
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(update);
+  }
+
+  setTimeout(() => {
+    document.querySelectorAll('.stat-number').forEach(el => {
+      const target = parseInt(el.dataset.count, 10);
+      animateValue(el, target, 1400);
+    });
+  }, 600);
+
+  setTimeout(() => {
+    document.querySelectorAll('.status-bar-fill[data-width]').forEach(el => {
+      el.style.width = el.dataset.width + '%';
+    });
+  }, 800);
+
+  // Action checkboxes with localStorage
+  const actions = document.querySelectorAll('.action');
+  function loadActions() {
+    const saved = JSON.parse(localStorage.getItem('morning_actions') || '{}');
+    actions.forEach(a => {
+      if (saved[a.dataset.id]) a.classList.add('done');
+    });
+  }
+  function saveActions() {
+    const state = {};
+    actions.forEach(a => { state[a.dataset.id] = a.classList.contains('done'); });
+    localStorage.setItem('morning_actions', JSON.stringify(state));
+  }
+  actions.forEach(a => {
+    a.addEventListener('click', () => {
+      a.classList.toggle('done');
+      saveActions();
+    });
+  });
+  loadActions();
+
+  // Keyboard nav: Escape returns to home
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') navigateTo('page-home');
+  });
+</script>
+
+</body>
+</html>
